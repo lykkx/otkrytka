@@ -12,7 +12,7 @@
   // Приёмник ответов анкеты: URL веб-приложения Google Apps Script (…/exec).
   // Вставьте свой после развёртывания — см. README-RSVP.md.
   // Пока пусто, форма честно говорит «отправка не настроена» и ничего не теряет.
-  var RSVP_ENDPOINT = "";
+  var RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbwDx4D5a7SK18eC68R46gPeczXv-nD0aH_Haa313NR0s68Qv2eUBs66VUjjU1bMs4F_/exec";
 
   var reduceMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -54,11 +54,11 @@
       if (!video) return;
       try {
         video.pause();
-      } catch (e) {}
+      } catch (e) { }
       video.removeAttribute("src");
       try {
         video.load();
-      } catch (e) {}
+      } catch (e) { }
     }
 
     // Запуск видео раскрытия конверта
@@ -512,7 +512,7 @@
           }
           showError(
             "Не удалось отправить ответ — похоже, пропал интернет. " +
-              "Попробуйте ещё раз или напишите нам в Telegram."
+            "Попробуйте ещё раз или напишите нам в Telegram."
           );
         });
     });

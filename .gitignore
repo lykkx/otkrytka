@@ -1,0 +1,5 @@
+.DS_Store
+Thumbs.db
+*.log
+# Не используется в открытке (нет <audio> и ссылок в JS/CSS). Файл остаётся на диске.
+assets/audio/

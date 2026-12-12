@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru" data-sv-opened>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf8f4">
+<title>Александр & Карина — 9 июля 2027</title>
+<meta name="description" content="Свадебное приглашение: Александр и Карина приглашают вас разделить самый важный день — 9 июля 2027 года.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Александр & Карина — 9 июля 2027">
+<meta property="og:description" content="Приглашаем вас разделить с нами один из самых важных дней нашей жизни.">
+<meta property="og:image" content="assets/img/hero.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4C12.5 7.4 16.6 11.5 21.6 12C16.6 12.5 12.5 16.6 12 21.6C11.5 16.6 7.4 12.5 2.4 12C7.4 11.5 11.5 7.4 12 2.4Z' fill='%2339312d'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/img/intro-cover.jpg" as="image" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/style.css">
+<!-- Без JS: показываем фото из data-src и снимаем блокировку скролла/анимаций -->
+<noscript><style>html{overflow:auto!important;height:auto!important}body{overflow:auto!important}.reveal{opacity:1!important;transform:none!important}.intro{display:none!important}</style></noscript>
+</head>
+<body class="is-intro">
+
+<!-- Символы -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-star" viewBox="0 0 24 24">
+    <path d="M12 2.4C12.5 7.4 16.6 11.5 21.6 12C16.6 12.5 12.5 16.6 12 21.6C11.5 16.6 7.4 12.5 2.4 12C7.4 11.5 11.5 7.4 12 2.4Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24">
+    <path d="M12 4v15M5.5 12.5L12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24">
+    <path d="M12 1.2C12.35 7.1 16.9 11.65 22.8 12C16.9 12.35 12.35 16.9 12 22.8C11.65 16.9 7.1 12.35 1.2 12C7.1 11.65 11.65 7.1 12 1.2Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-spark-thin" viewBox="0 0 24 24">
+    <path d="M12 2.6C12.3 7.4 16.6 11.7 21.4 12C16.6 12.3 12.3 16.6 12 21.4C11.7 16.6 7.4 12.3 2.6 12C7.4 11.7 11.7 7.4 12 2.6Z" fill="none" stroke="currentColor" stroke-width="0.9"/>
+  </symbol>
+  <symbol id="i-dot" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="3" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24">
+    <path d="M12 20.5C12 20.5 3.5 15.2 3.5 9.2C3.5 6.3 5.8 4 8.6 4C10.2 4 11.4 4.8 12 5.8C12.6 4.8 13.8 4 15.4 4C18.2 4 20.5 6.3 20.5 9.2C20.5 15.2 12 20.5 12 20.5Z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<!-- ===== Заставка: конверт → видео раскрытия → открытка ===== -->
+<div class="intro" id="intro">
+  <!-- Экран с конвертом: картинка + подсказка «нажми, чтобы открыть» -->
+  <button type="button" class="intro__envelope" id="intro-envelope" aria-label="Нажми, чтобы открыть приглашение">
+    <img class="intro__cover" src="assets/img/intro-cover.jpg" alt="Приглашение на свадьбу" fetchpriority="high" decoding="async" width="1040" height="1840">
+    <span class="intro__hint" aria-hidden="true">
+      <svg class="intro__hint-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+      <span class="intro__hint-text">нажми, чтобы открыть</span>
+      <span class="intro__hint-ripple"></span>
+    </span>
+  </button>
+
+  <video class="intro__video" id="intro-video" src="assets/video/open.mp4" preload="auto"
+         muted playsinline webkit-playsinline aria-hidden="true" tabindex="-1"></video>
+  <div class="intro__veil" aria-hidden="true"></div>
+
+  <!-- Подпись и кнопка проявляются поверх видео/кадра -->
+  <div class="intro__inner">
+    <p class="intro__names">Александр &amp; Карина</p>
+    <p class="intro__date">09.07.2027</p>
+    <button type="button" class="btn intro__open" id="intro-open" hidden>Открыть приглашение</button>
+  </div>
+  <div class="intro__sparkles" aria-hidden="true"></div>
+</div>
+
+<!-- ===== Открытка ===== -->
+<main class="app" id="app">
+
+  <!-- Приветствие -->
+  <section class="hero">
+    <div class="hero__media">
+      <img class="hero__media-img" src="assets/img/hero.webp" decoding="async" alt="Александр и Карина — главное фото приглашения" width="908" height="1600" fetchpriority="high">
+    </div>
+    <div class="hero__names">
+      <span class="hero__name">Александр</span>
+      <span class="hero__amp">&amp;</span>
+      <span class="hero__name">Карина</span>
+    </div>
+    <p class="hero__date">09.07.2027</p>
+    <p class="hero__countdown"><span data-countdown>до свадьбы</span></p>
+  </section>
+
+  <!-- Приглашение -->
+  <section class="section" id="invite">
+    <span class="deco reveal" aria-hidden="true">
+      <svg class="deco__star deco__star--l"><use href="#i-spark"/></svg>
+      <svg class="deco__star deco__star--c"><use href="#i-star"/></svg>
+      <svg class="deco__star deco__star--r"><use href="#i-spark-thin"/></svg>
+    </span>
+    <h2 class="invite__title reveal">Дорогие родные<br>и друзья</h2>
+    <p class="invite__text reveal">Мы хотим разделить с вами один из самых важных и радостных дней в нашей жизни — день, с которого начнётся наша новая семейная история.</p>
+    <p class="invite__text reveal">Будем счастливы, если вы будете рядом с нами в этот особенный момент.</p>
+    <div class="invite__photo photo-frame reveal">
+      <img class="photo-img" src="assets/img/story.webp" loading="lazy" decoding="async" alt="Александр и Карина" width="1067" height="1600">
+    </div>
+  </section>
+
+  <!-- Место встречи -->
+  <section class="section" id="venue">
+    <span class="deco reveal" aria-hidden="true">
+      <svg class="deco__star deco__star--l"><use href="#i-spark"/></svg>
+      <svg class="deco__star deco__star--c"><use href="#i-star"/></svg>
+      <svg class="deco__star deco__star--r"><use href="#i-spark-thin"/></svg>
+    </span>
+    <h2 class="section-title reveal">Место встречи</h2>
+    <p class="venue__name reveal">Усадьба «Green Plaza»</p>
+    <p class="venue__addr reveal">Минский район, аг. Колодищи<br>ул. Георгиевская, 2</p>
+    <div class="venue__arch photo-frame reveal">
+      <img class="photo-img" src="assets/img/venue.webp" loading="lazy" decoding="async" alt="Усадьба «Green Plaza» — арка для церемонии" width="1000" height="1250">
+    </div>
+    <div class="venue__map reveal">
+      <a class="link" href="https://yandex.by/maps/-/CPcBeDlq" target="_blank" rel="noopener noreferrer">открыть на карте</a>
+    </div>
+  </section>
+
+  <!-- Тайминг -->
+  <section class="section" id="program">
+    <span class="deco reveal" aria-hidden="true">
+      <svg class="deco__star deco__star--l"><use href="#i-spark"/></svg>
+      <svg class="deco__star deco__star--c"><use href="#i-star"/></svg>
+      <svg class="deco__star deco__star--r"><use href="#i-spark-thin"/></svg>
+    </span>
+    <h2 class="section-title reveal">Тайминг</h2>
+    <div class="timeline">
+      <div class="tl-row reveal">
+        <p class="tl-time">15:00</p>
+        <div>
+          <p class="tl-title">Сбор гостей</p>
+          <p class="tl-desc">Приходите заранее, чтобы спокойно занять места.</p>
+        </div>
+      </div>
+      <div class="tl-row reveal">
+        <p class="tl-time">15:45</p>
+        <div>
+          <p class="tl-title">Церемония</p>
+          <p class="tl-desc">Главный момент дня — обмен клятвами и кольцами.</p>
+        </div>
+      </div>
+      <div class="tl-row reveal">
+        <p class="tl-time">17:00</p>
+        <div>
+          <p class="tl-title">Свадебный банкет</p>
+          <p class="tl-desc">Праздничный ужин, тёплые тосты и танцы вечером.</p>
+        </div>
+      </div>
+      <div class="tl-row reveal">
+        <p class="tl-time">22:00</p>
+        <div>
+          <p class="tl-title">Финал</p>
+          <p class="tl-desc">Красивый финал вечера: музыка и тёплые проводы.</p>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <img class="program-flower" src="assets/img/schedule.webp" loading="lazy" decoding="async" alt="" width="1060" height="967">
+    </div>
+  </section>
+
+  <!-- Дресс-код -->
+  <section class="section" id="dress">
+    <span class="deco reveal" aria-hidden="true">
+      <svg class="deco__star deco__star--l"><use href="#i-spark"/></svg>
+      <svg class="deco__star deco__star--c"><use href="#i-star"/></svg>
+      <svg class="deco__star deco__star--r"><use href="#i-spark-thin"/></svg>
+    </span>
+    <h2 class="section-title reveal">Дресс-код</h2>
+    <p class="section-lead reveal">Мы будем рады, если вы поддержите атмосферу нашего дня и выберете наряды в предложенной палитре.</p>
+    <div class="palette reveal">
+      <span class="swatch" style="background:var(--dress-1)"></span>
+      <span class="swatch" style="background:var(--dress-2)"></span>
+      <span class="swatch" style="background:var(--dress-3)"></span>
+      <span class="swatch" style="background:var(--dress-4)"></span>
+      <span class="swatch" style="background:var(--dress-5)"></span>
+    </div>
+    <div class="gallery reveal" data-gallery>
+      <div class="gallery__track" data-gallery-track tabindex="0" role="group" aria-label="Галерея образов (свайп в сторону)">
+        <div class="gallery__slide">
+          <div class="photo-frame">
+            <img class="photo-img" src="assets/img/dress-code-1.webp" decoding="async" fetchpriority="low" alt="Пример наряда 1: Карина" width="1199" height="1421">
+          </div>
+        </div>
+        <div class="gallery__slide">
+          <div class="photo-frame">
+            <img class="photo-img" src="assets/img/dress-code-2.webp" decoding="async" fetchpriority="low" alt="Пример наряда 2" width="736" height="920">
+          </div>
+        </div>
+        <div class="gallery__slide">
+          <div class="photo-frame">
+            <img class="photo-img" src="assets/img/dress-code-3.webp" decoding="async" fetchpriority="low" alt="Пример наряда 3" width="736" height="785">
+          </div>
+        </div>
+      </div>
+      <div class="gallery__dots" data-gallery-dots></div>
+      <p class="gallery__hint" data-gallery-hint aria-hidden="true">
+        <svg class="gallery__hint-icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+        <span>свайп в сторону</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Детали -->
+  <section class="section" id="details">
+    <span class="deco reveal" aria-hidden="true">
+      <svg class="deco__star deco__star--l"><use href="#i-spark"/></svg>
+      <svg class="deco__star deco__star--c"><use href="#i-star"/></svg>
+      <svg class="deco__star deco__star--r"><use href="#i-spark-thin"/></svg>
+    </span>
+    <h2 class="section-title reveal">Детали</h2>
+    <div class="reveal">
+      <div class="detail">
+        <span class="detail__icon"><img src="assets/img/details-flowers.webp" loading="lazy" decoding="async" alt="" width="1060" height="1060"></span>
+        <div>
+          <p class="detail__text">Пожалуйста, не дарите нам цветы — мы не успеем вдоволь насладиться их красотой.</p>
+          <p class="detail__text">Лучше подарите бутылочку вашего любимого напитка, которая пополнит наш семейный бар и дождётся особенного повода!</p>
+        </div>
+      </div>
+      <div class="detail">
+        <span class="detail__icon"><img src="assets/img/details-divider.webp" loading="lazy" decoding="async" alt="" width="116" height="43"></span>
+        <p class="detail__text">Лучший подарок для нас — ваше присутствие. Если захотите поздравить нас материально, мы будем благодарны.</p>
+      </div>
+      <div class="detail">
+        <span class="detail__icon"><img src="assets/img/details-divider.webp" loading="lazy" decoding="async" alt="" width="116" height="43"></span>
+        <p class="detail__text">Пожалуйста, оставьте своих малышей в надёжных руках на вечер торжества, так как наша локация не предполагает детской зоны и аниматоров.</p>
+      </div>
+    </div>
+    <div class="details__photo photo-frame reveal">
+      <img class="photo-img" src="assets/img/details.webp" loading="lazy" decoding="async" alt="Александр и Карина — свадебное фото" width="1067" height="1600">
+    </div>
+  </section>
+
+  <!-- Анкета гостя -->
+  <section class="section" id="rsvp">
+    <span class="deco reveal" aria-hidden="true">
+      <svg class="deco__star deco__star--l"><use href="#i-spark"/></svg>
+      <svg class="deco__star deco__star--c"><use href="#i-star"/></svg>
+      <svg class="deco__star deco__star--r"><use href="#i-spark-thin"/></svg>
+    </span>
+    <h2 class="section-title reveal">Анкета гостя</h2>
+    <p class="section-lead reveal">Подтвердите ваше присутствие до 1 октября — это поможет нам в организации торжества.</p>
+    <form class="rsvp reveal" id="rsvp-form" novalidate>
+      <div class="field">
+        <label for="rsvp-name">Ваше имя</label>
+        <input id="rsvp-name" name="name" type="text" placeholder="Имя Фамилия" autocomplete="name" required>
+      </div>
+      <fieldset class="field">
+        <legend>Придёте?</legend>
+        <div class="attendance">
+          <label><input type="radio" name="attendance" value="yes" required><span>да</span></label>
+          <label><input type="radio" name="attendance" value="no"><span>нет</span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="rsvp-note">Сообщение (необязательно)</label>
+        <textarea id="rsvp-note" name="note" rows="2" placeholder="Ваши пожелания молодожёнам"></textarea>
+      </div>
+      <button class="btn btn--solid btn--full" type="submit" data-rsvp-submit>подтвердить</button>
+      <p class="rsvp__error" data-rsvp-error hidden role="alert"></p>
+    </form>
+    <p class="rsvp__success" data-rsvp-success hidden role="status">Спасибо за ответ! Ждём встречи с вами.</p>
+  </section>
+
+  <!-- Контакты -->
+  <section class="section" id="contacts">
+    <span class="deco reveal" aria-hidden="true">
+      <svg class="deco__star deco__star--l"><use href="#i-spark"/></svg>
+      <svg class="deco__star deco__star--c"><use href="#i-star"/></svg>
+      <svg class="deco__star deco__star--r"><use href="#i-spark-thin"/></svg>
+    </span>
+    <h2 class="section-title reveal">Чат гостей<br>и контакты</h2>
+    <p class="section-lead reveal">Если у вас появятся вопросы — звоните, мы всегда на связи и с радостью поможем.</p>
+
+    <div class="contact-card reveal">
+      <p class="contact-card__role">по всем вопросам</p>
+      <p class="contact-card__name">Инна</p>
+      <a class="contact-card__phone" href="tel:+375447139195">+375 44 713-91-95</a>
+      <div class="contact-card__links">
+        <a class="btn" href="https://t.me/+375447139195" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Финал -->
+  <section class="section outro" id="outro">
+    <p class="outro__line reveal">С любовью,</p>
+    <p class="outro__line reveal">Александр &amp; Карина</p>
+    <p class="outro__date reveal">09.07.2027</p>
+    <div class="outro__photo photo-frame photo-frame--footer reveal">
+      <img class="photo-img" src="assets/img/footer.webp" loading="lazy" decoding="async" alt="Александр и Карина — свадебное фото" width="1060" height="963">
+    </div>
+    <p class="outro__note">сделано с любовью для наших гостей</p>
+  </section>
+
+</main>
+
+<script src="assets/js/script.js" defer></script>
+</body>
+</html>

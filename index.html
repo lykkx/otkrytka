@@ -15,6 +15,19 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <!-- Без JS: показываем фото из data-src и снимаем блокировку скролла/анимаций -->
 <noscript><style>html{overflow:auto!important;height:auto!important}body{overflow:auto!important}.reveal{opacity:1!important;transform:none!important}.intro{display:none!important}</style></noscript>
+<script>
+/* «Короткий экран» определяется ОДИН раз в <head>, до первой отрисовки —
+   чтобы плотная вёрстка не включалась/выключалась скачком при появлении
+   адресной строки. Меряем по svh (высота без адресной строки, стабильна). */
+(function(){
+  var probe = document.createElement("div");
+  probe.style.cssText = "position:absolute;top:0;left:0;width:0;height:100svh;visibility:hidden";
+  (document.head || document.documentElement).appendChild(probe);
+  var tall = probe.offsetHeight || window.innerHeight;
+  probe.parentNode.removeChild(probe);
+  if (tall > 0 && tall <= 700) document.documentElement.className += " sv-short";
+})();
+</script>
 </head>
 <body class="is-intro">
 

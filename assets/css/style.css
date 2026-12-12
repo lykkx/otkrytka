@@ -214,7 +214,11 @@
      Меняется в одном месте и гарантированно совпадает у всех блоков. */
   --photo-inset: var(--gutter);
   --head-size: clamp(34px, 10.6vw, 58px);
-  /* Динамическая высота вьюпорта: 100dvh там, где поддержано, иначе 100svh/100vh */
+  /* Высота "большого" вьюпорта — без адресной строки браузера.
+     ВАЖНО: именно svh, а не dvh. dvh пересчитывается на каждый показ/скрытие
+     адресной строки (в Telegram/WhatsApp это происходит при каждом движении
+     вверх-вниз), заставляя переливать весь экран на глазах у гостя.
+     svh — стабильная величина, поэтому раскладка не дёргается при скролле. */
   --vh: 100vh;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -222,12 +226,6 @@
 @supports (height: 100svh) {
   :root {
     --vh: 100svh;
-  }
-}
-
-@supports (height: 100dvh) {
-  :root {
-    --vh: 100dvh;
   }
 }
 
@@ -519,7 +517,7 @@ span {
   flex-direction: column;
   justify-content: flex-end;
   height: var(--vh);
-  height: 100dvh;
+  height: 100svh;
   min-height: 0;
   max-height: none;
   padding: calc(env(safe-area-inset-top, 0px) + 18px) var(--gutter)
@@ -1272,7 +1270,7 @@ html.sv-js .timeline .reveal:nth-child(4) {
 .intro__hint {
   position: absolute;
   left: 50%;
-  bottom: clamp(46px, 11vh, 96px);
+  bottom: clamp(46px, 11svh, 96px);
   z-index: 5;
   display: flex;
   flex-direction: column;
@@ -1537,8 +1535,15 @@ body.is-intro .app {
   }
 }
 
-/* Невысокие экраны (iPhone SE, 568/667px): плотнее по вертикали */
-@media (max-height: 700px) {
+/* Невысокие экраны (iPhone SE, 568/667px): плотнее по вертикали.
+
+   ВАЖНО: это класс, а не @media (max-height). Медиазапрос по высоте живой:
+   он пересчитывается на КАЖДЫЙ пиксель, когда в Telegram/WhatsApp уезжает
+   адресная строка. У айфона высота при этом меняется 844 → 690, порог 700
+   пересекается в обе стороны — кегль имени скачет 58.5px ↔ 46.8px прямо
+   под пальцем. Класс ставится один раз при загрузке по «большой» высоте
+   экрана и дальше не меняется, поэтому масштаб «залипает». */
+html.sv-short {
   .hero__name {
     font-size: clamp(32px, 12vw, 52px);
   }
@@ -1567,7 +1572,7 @@ body.is-intro .app {
     padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   }
   .hero__name {
-    font-size: clamp(30px, 7vh, 44px);
+    font-size: clamp(30px, 7svh, 44px);
   }
   .intro__hint {
     bottom: 18px;
